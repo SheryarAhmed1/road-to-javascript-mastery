@@ -1,10 +1,9 @@
+import api from "./api.js";
 const container = document.querySelector('#container');
 const searchInput = document.querySelector('#search-input');
 const filterBtns = document.querySelectorAll('.filter-btn');
 const sortBtn = document.querySelector('#sort-btn');
 const fvt = document.querySelector('#fav-filter-btn');
-
-const url = 'https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=12&page=1';
 
 let allCoinsData = []; // Store data globally for instant search & filtering
 let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
@@ -57,26 +56,26 @@ function renderCoins(coinsList) {
             <span class="text-xs font-semibold uppercase text-slate-400 tracking-wider">${info.symbol}</span>
             </div>
             </div>
-            <span class = 'cursor-pointer bg-red-500 p-1 rounded-4xl fav-btn' data-id='${info.id}'> ★ </span>
-
-                    <span class="text-xs font-bold text-slate-400 bg-slate-800 px-2.5 py-1 rounded-lg border border-slate-700">
-                        Rank #${info.market_cap_rank}
-                    </span>
-                    </div>
-                    
-                    <!-- Middle Row: Current Price & 24h Percentage Badge -->
-                <div class="flex items-baseline justify-between mb-5">
-                    <div>
-                        <p class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Current Price</p>
-                        <p class="text-2xl font-extrabold text-white tracking-tight">
-                            $${info.current_price.toLocaleString()}
-                            </p>
-                            </div>
-                            
-                            <span class="text-xs font-bold px-2.5 py-1 rounded-lg border ${badgeStyle}">
-                            ${arrow} ${Math.abs(change24h).toFixed(2)}%
-                    </span>
-                </div>
+            
+            <span class="text-xs font-bold text-slate-400 bg-slate-800 px-2.5 py-1 rounded-lg border border-slate-700">
+            Rank #${info.market_cap_rank}
+            </span>
+            </div>
+            
+            <!-- Middle Row: Current Price & 24h Percentage Badge -->
+            <div class="flex justify-between mb-5 items-center">
+            <div class=''>
+            <p class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Current Price</p>
+            <p class="text-2xl font-extrabold text-white tracking-tight">
+            $${info.current_price.toLocaleString()}
+            </p>
+            </div>
+            
+            <span class="text-xs font-bold px-2.5 py-1 rounded-lg border ${badgeStyle}">
+            ${arrow} ${Math.abs(change24h).toFixed(2)}%
+            </span>
+            <img src='../../assets/wishlist.png' class ='w-8 h-8 bg-white cursor-pointer p-1 rounded-4xl fav-btn' data-id='${info.id}'>
+            </div>
 
                 <!-- Bottom Stats Grid: 24h High/Low & Market Cap -->
                 <div class="grid grid-cols-3 gap-2 pt-4 border-t border-slate-800/80 text-xs">
@@ -112,7 +111,7 @@ async function cryptoDates() {
             </div>
         `;
 
-        const response = await fetch(url);
+        const response = await fetch(api);
         if (!response.ok) {
             throw new Error(`Failed to fetch. Status: ${response.status}`);
         }
