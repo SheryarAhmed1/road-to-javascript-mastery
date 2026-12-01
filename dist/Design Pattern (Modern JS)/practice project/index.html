@@ -43,10 +43,13 @@
                     >
                 </div>
 
-                <div class="flex bg-slate-800/90 p-1 rounded-xl border border-slate-700 w-full sm:w-auto justify-center">
+                <div class="flex bg-slate-800/90 p-2 rounded-xl border border-slate-700 w-full sm:w-auto justify-center gap-3">
                     <button class="filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-500 text-slate-950 transition cursor-pointer" data-filter="all">All</button>
                     <button class="filter-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition cursor-pointer" data-filter="gainers">Gainers ▲</button>
                     <button class="filter-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition cursor-pointer" data-filter="losers">Losers ▼</button>
+                    <button id="fav-filter-btn" class="bg-blue-500 px-2 rounded-lg hover:scale-105 cursor-pointer">★ Favorites</button>
+                    <!-- 📒 -->
+                    <button id="sort-btn" class="bg-blue-500 px-2 rounded-lg hover:scale-105 cursor-pointer">Sort by High to Low</button>
                 </div>
             </div>
         </div>
