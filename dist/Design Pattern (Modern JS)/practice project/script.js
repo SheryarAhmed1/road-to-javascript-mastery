@@ -74,7 +74,7 @@ function renderCoins(coinsList) {
             <span class="text-xs font-bold px-2.5 py-1 rounded-lg border ${badgeStyle}">
             ${arrow} ${Math.abs(change24h).toFixed(2)}%
             </span>
-            <img src='../../assets/wishlist.png' class ='w-8 h-8 bg-white cursor-pointer p-1 rounded-4xl fav-btn' data-id='${info.id}'>
+            <img src='../../assets/wishlist.png' class ='w-8 h-8 bg-gray-300 hover:bg-white cursor-pointer p-1 rounded-4xl fav-btn' data-id='${info.id}'>
             </div>
 
                 <!-- Bottom Stats Grid: 24h High/Low & Market Cap -->
