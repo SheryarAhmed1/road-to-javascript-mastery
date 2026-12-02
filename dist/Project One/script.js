@@ -1,4 +1,6 @@
 const container = document.querySelector('#container');
+const input = document.querySelector('#input');
+
 const products = [
     { id: 1, name: 'Tomato', price: 14.99, category: 'vagetables', image: '../assets/tomato.jpg', },
     { id: 2, name: 'Coriandor', price: 1.99, category: 'vagetables', image: '../assets/coriender.jpg', },
@@ -6,34 +8,62 @@ const products = [
     { id: 4, name: 'Chilli', price: 1.99, category: 'vagetables', image: '../assets/chelee.jpg', },
     { id: 5, name: 'Cabbage', price: 9.99, category: 'vagetables', image: '../assets/cabage.jpg', },
 ];
-
-products.forEach(function (val) {
-    const card = document.createElement('div');
-    card.id = 'card';
-    card.className = 'rounded-xl flex flex-col p-5 justify-between items-center shadow-2xl hover:scale-105 cursor-pointer duration-200 transition';
-
-    const img = document.createElement('img');
-    img.src = val.image;
-    img.alt = '';
-    img.className = 'w-80 h-80 duration-200 transition hover:scale-105 object-contain';
-
-    const innerDiv = document.createElement('div');
-    innerDiv.className = 'flex justify-between items-center gap-8';
-
-    const title = document.createElement('span');
-    title.className = 'text-gray-600 font-bold';
-    title.textContent = val.name;
-
-    const price = document.createElement('span');
-    price.className = 'font-bold';
-    price.textContent = val.price;
-    ''
-    const bagImg = document.createElement('img');
-    bagImg.src = '../assets/shopping-bag (1).png';
-    bagImg.alt = '';
-    bagImg.className = 'w-10 h-10 hover:bg-green-400 cursor-pointer rounded-2xl p-1 transition hover:scale-105 duration-100';
-
-    innerDiv.append(title, price, bagImg);
-    card.append(img, innerDiv);
-    container.appendChild(card);
+//press / to select the input field
+document.addEventListener('keyup', function(evt){
+    const activeTag = document.activeElement.tagName;
+    if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') {
+        return; 
+    }
+    if (evt.key === '/') {
+        evt.preventDefault();
+        input.focus();    
+    }
 });
+
+function productRendering(list) {
+    if (list.length === 0) {
+        container.innerHTML = "<p class='text-gray-500 p-5 text-center text-xl'>No products found!</p>";
+        return;
+    }
+    container.innerHTML = '';
+    list.forEach(function (val) {
+        const card = document.createElement('div');
+        card.id = 'card';
+        card.className = 'rounded-xl flex flex-col p-5 justify-between items-center shadow-2xl hover:scale-105 cursor-pointer duration-200 transition';
+
+        const img = document.createElement('img');
+        img.src = val.image;
+        img.alt = '';
+        img.className = 'w-80 h-80 duration-200 transition hover:scale-105 object-contain';
+
+        const innerDiv = document.createElement('div');
+        innerDiv.className = 'flex justify-between items-center gap-8 md:gap-2 ';
+
+        const title = document.createElement('span');
+        title.className = 'text-gray-600 font-bold';
+        title.textContent = val.name;
+
+        const price = document.createElement('span');
+        price.className = 'font-bold';
+        price.textContent = `$${val.price}`;
+        ''
+        const bagImg = document.createElement('img');
+        bagImg.src = '../assets/shopping-bag (1).png';
+        bagImg.alt = '';
+        bagImg.className = 'w-10 h-10 hover:bg-green-400 cursor-pointer rounded-2xl p-1 transition hover:scale-105 duration-100';
+
+        innerDiv.append(title, price, bagImg);
+        card.append(img, innerDiv);
+        container.appendChild(card);
+    });
+}
+productRendering(products);
+
+function search() {
+    let searchInp = input.value.toLowerCase();
+    let searchedItems = products.filter(function (list) {
+        return list.name.toLowerCase().includes(searchInp);
+    });
+    productRendering(searchedItems);
+}
+input.addEventListener('input', search);
