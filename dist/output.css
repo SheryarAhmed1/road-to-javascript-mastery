@@ -2483,6 +2483,9 @@
         border-color: color-mix(in oklab, var(--color-emerald-500) 40%, transparent);
       }
     }
+    .hover\:border-green-600:hover {
+      border-color: var(--color-green-600);
+    }
     .hover\:border-indigo-500:hover {
       border-color: var(--color-indigo-500);
     }

@@ -1,25 +1,32 @@
 const container = document.querySelector('#container');
 const input = document.querySelector('#input');
 
+const allBtn = document.querySelector('#allBtn');
+const vegetablesBtn = document.querySelector('#vegetablesBtn');
+const fruitsBtn = document.querySelector('#fruitsBtn');
+
+const lowToHigh = document.querySelector("#lowToHighBtn");
+const highToLow = document.querySelector("#highToLowBtn");
+
 const products = [
-    { id: 1, name: 'Tomato', price: 14.99, category: 'vagetables', image: '../assets/tomato.jpg', },
-    { id: 2, name: 'Coriandor', price: 1.99, category: 'vagetables', image: '../assets/coriender.jpg', },
+    { id: 1, name: 'Tomato', price: 14.99, category: 'vegetables', image: '../assets/tomato.jpg', },
+    { id: 2, name: 'Coriandor', price: 1.99, category: 'vegetables', image: '../assets/coriender.jpg', },
     { id: 3, name: 'Watermelon', price: 7.99, category: 'fruits', image: '../assets/water meelon.jpg', },
-    { id: 4, name: 'Chilli', price: 1.99, category: 'vagetables', image: '../assets/chelee.jpg', },
-    { id: 5, name: 'Cabbage', price: 9.99, category: 'vagetables', image: '../assets/cabage.jpg', },
+    { id: 4, name: 'Chilli', price: 1.99, category: 'vegetables', image: '../assets/chelee.jpg', },
+    { id: 5, name: 'Cabbage', price: 9.99, category: 'vegetables', image: '../assets/cabage.jpg', },
 ];
 //press / to select the input field
-document.addEventListener('keyup', function(evt){
+document.addEventListener('keyup', function (evt) {
     const activeTag = document.activeElement.tagName;
     if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') {
-        return; 
+        return;
     }
     if (evt.key === '/') {
         evt.preventDefault();
-        input.focus();    
+        input.focus();
     }
 });
-
+//Product Rendering
 function productRendering(list) {
     if (list.length === 0) {
         container.innerHTML = "<p class='text-gray-500 p-5 text-center text-xl'>No products found!</p>";
@@ -58,7 +65,7 @@ function productRendering(list) {
     });
 }
 productRendering(products);
-
+//Search Functionality
 function search() {
     let searchInp = input.value.toLowerCase();
     let searchedItems = products.filter(function (list) {
@@ -67,3 +74,31 @@ function search() {
     productRendering(searchedItems);
 }
 input.addEventListener('input', search);
+
+//Filter Buttons all,vegetables and fruits
+function all() {
+    productRendering(products);
+}
+allBtn.addEventListener('click', all)
+
+function vegetables() {
+    let veges = products.filter(function (list) {
+        return list.category === 'vegetables';
+    })
+    productRendering(veges);
+}
+vegetablesBtn.addEventListener('click', vegetables);
+
+function fruits() {
+    let fruit = products.filter(function (list) {
+        return list.category === 'fruits';
+    })
+    productRendering(fruit);
+}
+fruitsBtn.addEventListener('click', fruits);
+
+//Product Sorting
+function toHigh() {
+    
+}
+lowToHigh.addEventListener('click', toHigh)
