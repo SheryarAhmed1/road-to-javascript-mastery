@@ -20,72 +20,89 @@ const cartContainer = document.querySelector('#cartContainer');
 const cartCount = document.querySelector('#cartCount');
 const cartTotal = document.querySelector('#cartTotal');
 
+//Prduct detail modal
+const productModal = document.querySelector('#productModal');
+const closeModal = document.querySelector('#closeModal');
 
-// ==========================================
+const modalImage = document.querySelector('#modalImage');
+const modalName = document.querySelector('#modalName');
+const modalCategory = document.querySelector('#modalCategory');
+const modalPrice = document.querySelector('#modalPrice');
+const modalDescription = document.querySelector('#modalDescription');
+
+const modalAddToCart = document.querySelector('#modalAddToCart');
+
 // 2. PRODUCTS ARRAY
-// ==========================================
-
 const products = [
     {
         id: 1,
         name: 'Tomato',
         price: 14.99,
         category: 'vegetables',
-        image: '../assets/tomato.jpg'
+        image: '../assets/tomato.jpg',
+        description: 'Fresh and juicy tomatoes, perfect for daily cooking.'
     },
     {
         id: 2,
         name: 'Coriandor',
         price: 1.99,
         category: 'vegetables',
-        image: '../assets/coriender.jpg'
+        image: '../assets/coriender.jpg',
+        description: 'Fragrant green coriander leaves to garnish any dish.'
     },
     {
         id: 3,
         name: 'Watermelon',
         price: 17.99,
         category: 'fruits',
-        image: '../assets/water meelon.jpg'
+        image: '../assets/water meelon.jpg',
+        description: 'Sweet and hydrating watermelon, ideal for hot days.'
     },
     {
         id: 4,
         name: 'Apple',
         price: 12.00,
         category: 'fruits',
-        image: '../assets/apple.jpg'
+        image: '../assets/apple.jpg',
+        description: 'Crisp and sweet red apples, great for healthy snacking.'
     },
     {
         id: 5,
         name: 'Orange',
         price: 22.00,
         category: 'fruits',
-        image: '../assets/orange.jpg'
+        image: '../assets/orange.jpg',
+        description: 'Tangy and juicy oranges packed with natural vitamin C.'
     },
     {
         id: 6,
         name: 'Banana',
         price: 25.00,
         category: 'fruits',
-        image: '../assets/banana.jpg'
+        image: '../assets/banana.jpg',
+        description: 'Ripe and creamy bananas for an instant energy boost.'
     },
     {
         id: 7,
         name: 'Chilli',
         price: 1.49,
         category: 'vegetables',
-        image: '../assets/chelee.jpg'
+        image: '../assets/chelee.jpg',
+        description: 'Fiery green chillies to add a bold kick to your meals.'
     },
     {
         id: 8,
         name: 'Cabbage',
-        price: 9.99,
+        price: 11.99,
         category: 'vegetables',
-        image: '../assets/cabage.jpg'
+        image: '../assets/cabage.jpg',
+        description: 'Crunchy farm-fresh cabbage, ideal for salads and stir-fries.'
     }
+
 ];
 
 // 3. CART ARRAY
-const cart = [];
+const cart = JSON.parse(localStorage.getItem("cart")) || [];
 
 // 4. ADD TO CART
 function addToCart(product) {
@@ -103,11 +120,13 @@ function addToCart(product) {
             quantity: 1
         });
     }
+    localStorage.setItem("cart", JSON.stringify(cart));
     updateCart();
 }
 
 // 5. UPDATE CART
 function updateCart() {
+    localStorage.setItem("cart", JSON.stringify(cart));
     renderCart();
     updateCartSummary();
 
@@ -126,22 +145,19 @@ function updateCartSummary() {
 
     // Header updates
     document.querySelector('#totalItems').textContent = totalItems;
-    document.querySelector('#totalCount').textContent =
-        `$${totalPrice.toFixed(2)}`;
+    document.querySelector('#totalCount').textContent = `$${totalPrice.toFixed(2)}`;
 
     // Sidebar updates
     cartCount.textContent = totalItems;
     cartTotal.textContent = `$${totalPrice.toFixed(2)}`;
 
 }
-
 // 7. RENDER CART
 function renderCart() {
     cartContainer.innerHTML = '';
 
     // Empty cart
     if (cart.length === 0) {
-
         cartContainer.innerHTML = `
             <div class="flex flex-col items-center justify-center
                 py-10 text-center">
@@ -158,7 +174,6 @@ function renderCart() {
 
             </div>
         `;
-
         return;
     }
 
@@ -167,8 +182,7 @@ function renderCart() {
 
         // Main cart item
         const cartItem = document.createElement('div');
-        cartItem.className =
-            'flex items-start gap-3 border-b border-gray-100 py-4';
+        cartItem.className = 'flex items-start gap-3 border-b border-gray-100 py-4';
 
         // Product Image
         const img = document.createElement('img');
@@ -176,38 +190,33 @@ function renderCart() {
         img.src = item.image;
         img.alt = item.name;
 
-        img.className =
-            'w-16 h-16 shrink-0 object-contain rounded-lg bg-gray-50 p-1';
+        img.className = 'w-16 h-16 shrink-0 object-contain rounded-lg bg-gray-50 p-1';
 
-            // Product Information
+        // Product Information
         const info = document.createElement('div');
 
         info.className = 'flex-1 min-w-0';
 
         // Product Name
         const title = document.createElement('h3');
-        title.className =
-            'font-semibold text-sm text-gray-800 break-words';
+        title.className = 'font-semibold text-sm text-gray-800 break-words';
         title.textContent = item.name;
 
         // Product Price
         const price = document.createElement('p');
 
         price.className = 'text-xs text-gray-500 mt-1';
-        price.textContent =
-            `$${item.price.toFixed(2)} each`;
+        price.textContent = `$${item.price.toFixed(2)} each`;
 
         // Quantity Wrapper
         const quantityWrapper = document.createElement('div');
 
-        quantityWrapper.className =
-            'flex items-center gap-3 mt-3';
+        quantityWrapper.className = 'flex items-center gap-3 mt-3';
 
         // Decrease Button
         const decreaseBtn = document.createElement('button');
         decreaseBtn.textContent = '-';
-        decreaseBtn.className =
-            'w-7 h-7 rounded-md bg-gray-100 hover:bg-gray-200 font-bold';
+        decreaseBtn.className = 'w-7 h-7 rounded-md bg-gray-100 hover:bg-gray-200 font-bold';
 
         // Quantity Text
         const quantity = document.createElement('span');
@@ -267,19 +276,16 @@ function renderCart() {
         // Product Subtotal
         const subtotal = document.createElement('p');
 
-        subtotal.className =
-            'text-xs font-bold text-gray-800 whitespace-nowrap';
+        subtotal.className = 'text-xs font-bold text-gray-800 whitespace-nowrap';
 
-        subtotal.textContent =
-            `$${(item.price * item.quantity).toFixed(2)}`;
+        subtotal.textContent = `$${(item.price * item.quantity).toFixed(2)}`;
 
         // Remove Button
         const removeBtn = document.createElement('button');
 
         removeBtn.textContent = '✕';
         removeBtn.setAttribute('aria-label', `Remove ${item.name}`);
-        removeBtn.className =
-            'text-red-500 hover:text-red-700 font-bold text-sm';
+        removeBtn.className = 'text-red-500 hover:text-red-700 font-bold text-sm';
 
         // Remove Product
         removeBtn.addEventListener('click', function () {
@@ -297,37 +303,89 @@ function renderCart() {
             subtotal,
             removeBtn
         );
-
         cartContainer.appendChild(cartItem);
     });
 
 }
 
 // 8. PRODUCT RENDERING
-function productRendering(list) {
 
+function productRendering(list) {
     container.innerHTML = '';
 
     // No products found
     if (list.length === 0) {
         container.innerHTML = `
-            <p class="col-span-full text-center text-gray-500
-                p-10 text-lg">
-
-                No products found!
-
-            </p>
+            <div class="col-span-full flex flex-col items-center justify-center py-20">
+                <p class="text-xl font-semibold text-gray-700">
+                    No products found!
+                </p>
+                <p class="mt-2 text-sm text-gray-400">
+                    Try searching for something else.
+                </p>
+            </div>
         `;
-
         return;
     }
 
     list.forEach(function (val) {
+
         // Product Card
         const card = document.createElement('div');
 
-        card.className =
-            'rounded-xl flex flex-col justify-between items-center p-4 sm:p-5 border border-gray-100 shadow-sm hover:shadow-lg transition duration-200';
+        card.className = `
+            group relative overflow-hidden
+            rounded-2xl border border-gray-100
+            bg-white p-3 sm:p-4
+            shadow-sm
+            transition-all duration-300 ease-in-out
+            hover:-translate-y-2 hover:shadow-xl
+            hover:border-green-200
+            cursor-pointer
+        `;
+
+        card.addEventListener('click', function () {
+            showProductDetails(val);
+        });
+
+        // Close modal
+closeModal.addEventListener('click', function () {
+    productModal.classList.add('hidden');
+    productModal.classList.remove('flex');
+});
+
+// Add selected product to cart
+modalAddToCart.addEventListener('click', function () {
+    if (selectedProduct) {
+        addToCart(selectedProduct);
+
+        productModal.classList.add('hidden');
+        productModal.classList.remove('flex');
+    }
+});
+
+        // Image Container
+        const imageBox = document.createElement('div');
+
+        imageBox.className = `
+            relative flex items-center justify-center
+            h-44 sm:h-52
+            rounded-xl bg-green-50
+            overflow-hidden
+        `;
+
+        // Category Badge
+        const category = document.createElement('span');
+
+        category.className = `
+            absolute top-3 left-3 z-10
+            rounded-full bg-white
+            px-3 py-1
+            text-xs font-semibold capitalize
+            text-green-700 shadow-sm
+        `;
+
+        category.textContent = val.category;
 
         // Product Image
         const img = document.createElement('img');
@@ -335,65 +393,97 @@ function productRendering(list) {
         img.src = val.image;
         img.alt = val.name;
 
-        img.className =
-            'w-full h-44 sm:h-52 object-contain mb-4';
+        img.className = `
+            h-full w-full object-contain p-3
+            transition-transform duration-500
+            group-hover:scale-110
+        `;
 
+        imageBox.append(img, category);
 
         // Product Information
-        const innerDiv = document.createElement('div');
+        const info = document.createElement('div');
 
-        innerDiv.className =
-            'w-full flex justify-between items-center gap-3';
+        info.className = 'mt-4';
 
         // Product Name
-        const title = document.createElement('span');
+        const title = document.createElement('h3');
 
-        title.className =
-            'text-gray-700 font-semibold text-sm sm:text-base';
+        title.className = `
+            text-base sm:text-lg
+            font-bold text-gray-800
+            transition-colors
+            group-hover:text-green-700
+        `;
+
         title.textContent = val.name;
+
+        // Product Description
+        const description = document.createElement('p');
+
+        description.className = `
+            mt-1 text-sm text-gray-400
+            line-clamp-2 min-h-10
+        `;
+
+        description.textContent = val.description;
+
+        // Price and Button Container
+        const bottom = document.createElement('div');
+
+        bottom.className = `
+            mt-4 flex items-center
+            justify-between gap-2
+            border-t border-gray-100 pt-3
+        `;
 
         // Product Price
         const price = document.createElement('span');
 
-        price.className = 'font-bold text-gray-800';
+        price.className = `
+            text-lg font-extrabold
+            text-green-700
+        `;
 
         price.textContent = `$${val.price.toFixed(2)}`;
-
 
         // Add to Cart Button
         const addBtn = document.createElement('button');
 
         addBtn.type = 'button';
 
-        addBtn.className = 'shrink-0 w-10 h-10 flex items-center justify-center rounded-lg hover:bg-green-100 transition';
+        addBtn.className = `
+            flex items-center justify-center gap-2
+            rounded-xl bg-green-600
+            px-3 py-2.5
+            text-sm font-semibold text-white
+            shadow-sm
+            transition-all duration-200
+            hover:bg-green-700 hover:shadow-md
+            active:scale-95
+        `;
 
-        // Shopping Bag Image
-        const bagImg = document.createElement('img');
+        addBtn.innerHTML = `
+            <span class="text-lg leading-none">+</span>
+            <span>Add</span>
+        `;
 
-        bagImg.src = '../assets/shopping-bag (1).png';
-        bagImg.alt = 'Add to Cart';
-
-        bagImg.className = 'w-7 h-7 object-contain';
-        addBtn.appendChild(bagImg);
-
-        // Add Product to Cart
-        addBtn.addEventListener('click', function () {
+        // Prevent opening modal when clicking Add
+        addBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
             addToCart(val);
         });
 
-        innerDiv.append(
-            title,
-            price,
-            addBtn
-        );
-        card.append(
-            img,
-            innerDiv
-        );
+        bottom.append(price, addBtn);
+
+        info.append(title, description, bottom);
+
+        card.append(imageBox, info);
+
         container.appendChild(card);
     });
-
 }
+
 
 // 9. SEARCH, CATEGORY AND SORTING
 let selectedCategory = 'all';
@@ -523,10 +613,21 @@ document.addEventListener('keyup', function (evt) {
     }
 });
 
-// 13. INITIAL PAGE RENDERING
+// 13. Products Detail Modal 
+function showProductDetails(product) {
+    selectedProduct = product;
 
+    modalImage.src = `${product.image}`;
+    modalName.textContent =`Item Name: ${product.name}`;
+    modalCategory.textContent = `Category: ${product.category}`;
+    modalPrice.textContent = `Price: $${product.price.toFixed(2)}`;
+    modalDescription.textContent = `Description: ${product.description}`;
+
+    productModal.classList.remove('hidden');
+    productModal.classList.add('flex');
+}
+
+// 14. INITIAL PAGE RENDERING
 productRendering(products);
-
 renderCart();
-
 updateCartSummary();
