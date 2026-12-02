@@ -13,10 +13,9 @@ const products = [
     { id: 1, name: 'Tomato', price: 14.99, category: 'vegetables', image: '../assets/tomato.jpg' },
     { id: 2, name: 'Coriandor', price: 1.99, category: 'vegetables', image: '../assets/coriender.jpg' },
     { id: 3, name: 'Watermelon', price: 17.99, category: 'fruits', image: '../assets/water meelon.jpg' },
-    { id: 4, name: 'Chilli', price: 1.99, category: 'vegetables', image: '../assets/chelee.jpg' },
+    { id: 4, name: 'Chilli', price: 1.49, category: 'vegetables', image: '../assets/chelee.jpg' },
     { id: 5, name: 'Cabbage', price: 9.99, category: 'vegetables', image: '../assets/cabage.jpg' },
 ];
-
 // Press / to select the input field
 document.addEventListener('keyup', function (evt) {
     const activeTag = document.activeElement.tagName;
@@ -70,15 +69,56 @@ function productRendering(list) {
 }
 productRendering(products);
 
-// Search Functionality
-function search() {
-    const searchInp = input.value.toLowerCase();
-    const searchedItems = products.filter(function (list) {
+//Update Products
+let selectedCategory = 'all';
+let selectedSort = 'default';
+
+function updateProducts() {
+
+    // Step 1: Original products ki copy
+    let result = [...products];
+
+    // Step 2: Search filtering
+    let searchInp = input.value.toLowerCase();
+
+    result = result.filter(function (list) {
         return list.name.toLowerCase().includes(searchInp);
     });
-    productRendering(searchedItems);
+
+    // Step 3: Category filtering
+    if (selectedCategory !== 'all') {
+        result = result.filter(function (list) {
+            return list.category === selectedCategory;
+        });
+    }
+
+    // Step 4: Sorting
+    if (selectedSort === 'lowToHigh') {
+        result.sort(function (a, b) {
+            return a.price - b.price;
+        });
+    }
+    else if (selectedSort === 'highToLow') {
+        result.sort(function (a, b) {
+            return b.price - a.price;
+        });
+    }
+
+    // Step 5: Display products
+    productRendering(result);
 }
-input.addEventListener('input', search);
+updateProducts()
+
+// Search Functionality
+// function search() {
+//     const searchInp = input.value.toLowerCase();
+//     const searchedItems = products.filter(function (list) {
+//         return list.name.toLowerCase().includes(searchInp);
+//     });
+//     productRendering(searchedItems);
+// }
+// input.addEventListener('input', search);
+input.addEventListener('input', updateProducts);
 
 // Category Button Active State Helper
 function setActiveCategoryButton(activeBtn) {
@@ -96,41 +136,33 @@ function setActiveCategoryButton(activeBtn) {
 }
 
 // Filter Buttons: all, vegetables and fruits
-function all() {
+allBtn.addEventListener('click', function () {
+    selectedCategory = 'all';
     setActiveCategoryButton(allBtn);
-    productRendering(products);
-}
-allBtn.addEventListener('click', all);
+    updateProducts();
+});
 
-function vegetables() {
+vegetablesBtn.addEventListener('click', function () {
+    selectedCategory = 'vegetables';
     setActiveCategoryButton(vegetablesBtn);
-    const veges = products.filter(function (list) {
-        return list.category === 'vegetables';
-    });
-    productRendering(veges);
-}
-vegetablesBtn.addEventListener('click', vegetables);
+    updateProducts();
+});
 
-function fruits() {
+fruitsBtn.addEventListener('click', function () {
+    selectedCategory = 'fruits';
     setActiveCategoryButton(fruitsBtn);
-    const fruit = products.filter(function (list) {
-        return list.category === 'fruits';
-    });
-    productRendering(fruit);
-}
-fruitsBtn.addEventListener('click', fruits);
-
+    updateProducts();
+});
 // Product Sorting
-function toHigh() {
-    products.sort((a, b) => a.price - b.price);
+//sorting by low to high
+lowToHigh.addEventListener('click', function () {
+    selectedSort = 'lowToHigh';
     sortBtn.textContent = 'Sorted by Low to High 🔻';
-    productRendering(products);
-}
-lowToHigh.addEventListener('click', toHigh);
-
-function toLow() {
-    products.sort((a, b) => b.price - a.price);
+    updateProducts();
+});
+//sorting by high to low
+highToLow.addEventListener('click', function () {
+    selectedSort = 'highToLow';
     sortBtn.textContent = 'Sorted by High to Low 🔻';
-    productRendering(products);
-}
-highToLow.addEventListener('click', toLow);
+    updateProducts();
+});
