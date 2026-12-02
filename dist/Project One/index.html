@@ -19,7 +19,6 @@
             </div>
             <!-- Search Field -->
             <div class="flex justify-between items-center gap-3">
-
                 <form class="form relative">
                     <button class="absolute left-2 -translate-y-1/2 top-1/2 p-1">
                         <svg width="17" height="16" fill="none" xmlns="http://www.w3.org/2000/svg" role="img"
@@ -32,12 +31,6 @@
                     <input id="input"
                         class="input rounded-md px-8 py-2 border-2 border-transparent focus:outline-none focus:border-blue-500 placeholder-gray-400 transition-all duration-300 shadow-md"
                         placeholder="Press / to Search..." type="text" />
-                    <!-- <button type="reset" class="absolute right-3 -translate-y-1/2 top-1/2 p-1">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gray-700" fill="none"
-                                viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
-                            </svg>
-                        </button> -->
                     <button
                         class="bg-green-500 hover:bg-green-600 hover:cursor-pointer py-2 px-3 text-sm rounded-md text-white font-bold">Search</button>
                 </form>
@@ -58,7 +51,8 @@
                 </div>
             </div>
         </div>
-        <!-- navbar -->
+
+        <!-- Navbar -->
         <nav class="bg-gray-800 text-white sticky">
             <ul class="flex p-2 justify-center items-center">
                 <li class="px-2 hover:scale-105"> <a href=""> Home </a></li>
@@ -80,7 +74,7 @@
                 <!-- Category Filter Buttons -->
                 <div class="flex flex-wrap justify-center gap-3 mt-4">
                     <button id="allBtn"
-                        class="px-5 py-2 rounded-full bg-green-600 text-white font-medium shadow-sm hover:bg-green-700 transition cursor-pointer">
+                        class="px-5 py-2 rounded-full bg-green-600 text-white font-medium shadow-sm hover:bg-green-600 hover:text-white transition cursor-pointer">
                         All
                     </button>
                     <button id="vegetablesBtn"
@@ -96,7 +90,7 @@
                 <!-- Toolbar: Sort Buttons -->
                 <div
                     class="flex flex-wrap items-center justify-between gap-3 mt-6 pt-4 border-t border-gray-100 text-sm">
-                    <span class="text-gray-500 font-medium">Sort by Price:</span>
+                    <span id="sortBtn" class="text-gray-500 font-medium">Sort by Price:</span>
                     <div class="flex flex-wrap items-center gap-2">
                         <button id="lowToHighBtn"
                             class="px-4 py-1.5 rounded-lg border border-gray-200 bg-gray-50 text-gray-700 font-medium hover:border-green-600 hover:bg-green-600 hover:text-white transition cursor-pointer">
