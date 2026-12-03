@@ -31,6 +31,7 @@ const modalPrice = document.querySelector('#modalPrice');
 const modalDescription = document.querySelector('#modalDescription');
 
 const modalAddToCart = document.querySelector('#modalAddToCart');
+const checkoutBtn = document.querySelector('#checkoutBtn');
 
 // 2. PRODUCTS ARRAY
 const products = [
@@ -631,3 +632,14 @@ function showProductDetails(product) {
 productRendering(products);
 renderCart();
 updateCartSummary();
+
+checkoutBtn.addEventListener('click', function () {
+
+    if (cart.length === 0) {
+        alert('Your cart is empty!');
+        return;
+    }
+
+    window.location.href = 'checkout.html';
+
+});

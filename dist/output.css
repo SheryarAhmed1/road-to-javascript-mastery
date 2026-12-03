@@ -765,6 +765,9 @@
   .h-98 {
     height: calc(var(--spacing) * 98);
   }
+  .h-fit {
+    height: fit-content;
+  }
   .h-full {
     height: 100%;
   }
@@ -1084,6 +1087,11 @@
     margin-block-start: calc(calc(var(--spacing) * 4) * var(--tw-space-y-reverse));
     margin-block-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse)));
   }
+  :where(.space-y-5 > :not(:last-child)) {
+    --tw-space-y-reverse: 0;
+    margin-block-start: calc(calc(var(--spacing) * 5) * var(--tw-space-y-reverse));
+    margin-block-end: calc(calc(var(--spacing) * 5) * calc(1 - var(--tw-space-y-reverse)));
+  }
   .gap-x-5 {
     column-gap: calc(var(--spacing) * 5);
   }
@@ -1246,6 +1254,9 @@
   }
   .border-gray-300 {
     border-color: var(--color-gray-300);
+  }
+  .border-green-500 {
+    border-color: var(--color-green-500);
   }
   .border-indigo-100 {
     border-color: var(--color-indigo-100);
@@ -2336,6 +2347,9 @@
   .placeholder-slate-400::placeholder {
     color: var(--color-slate-400);
   }
+  .accent-green-600 {
+    accent-color: var(--color-green-600);
+  }
   .opacity-0 {
     opacity: 0%;
   }
@@ -2743,6 +2757,9 @@
     .hover\:text-green-400:hover {
       color: var(--color-green-400);
     }
+    .hover\:text-green-800:hover {
+      color: var(--color-green-800);
+    }
     .hover\:text-indigo-600:hover {
       color: var(--color-indigo-600);
     }
@@ -2789,6 +2806,9 @@
   .focus\:border-emerald-500:focus {
     border-color: var(--color-emerald-500);
   }
+  .focus\:border-green-500:focus {
+    border-color: var(--color-green-500);
+  }
   .focus\:border-transparent:focus {
     border-color: transparent;
   }
@@ -2811,6 +2831,9 @@
   }
   .focus\:ring-emerald-500:focus {
     --tw-ring-color: var(--color-emerald-500);
+  }
+  .focus\:ring-green-100:focus {
+    --tw-ring-color: var(--color-green-100);
   }
   .focus\:ring-indigo-500:focus {
     --tw-ring-color: var(--color-indigo-500);
@@ -3002,6 +3025,9 @@
     }
     .lg\:top-44 {
       top: calc(var(--spacing) * 44);
+    }
+    .lg\:col-span-2 {
+      grid-column: span 2 / span 2;
     }
     .lg\:col-span-3 {
       grid-column: span 3 / span 3;
