@@ -91,10 +91,16 @@ checkoutForm.addEventListener('submit', function (e) {
 
     // Get previous orders
     let orders = JSON.parse(localStorage.getItem('orders')) || [];
+    localStorage.setItem('latestOrder', JSON.stringify(order));
+    localStorage.removeItem('cart');
+
+    checkoutForm.reset();
+
+    window.location.href = 'order-confirmation.html';
 
     // Save new order
     orders.push(order);
     localStorage.setItem('orders', JSON.stringify(orders));
     console.log(order);
-    alert('Customer information received successfully!');
+    // alert('Customer information received successfully!');
 });
