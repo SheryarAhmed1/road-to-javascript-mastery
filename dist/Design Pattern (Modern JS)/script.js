@@ -182,5 +182,3 @@ console.log(ScoreKeeper.addPoints(5));      // true
 console.log(ScoreKeeper.addPoints(-3));     // false (invalid)
 console.log(ScoreKeeper.getScore());        // 15
 console.log(ScoreKeeper.isValidPoints);     // undefined (private helper)
-console.log(ScoreKeeper.increaseScore);     // undefined (reveal nahi kiya)
-console.log(ScoreKeeper.score);             // undefined (private state)
